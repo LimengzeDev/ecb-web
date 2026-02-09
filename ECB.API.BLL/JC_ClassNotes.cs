@@ -1,0 +1,332 @@
+﻿using System;
+using System.Data;
+using System.Data.SqlClient;
+using System.Text;
+using ECB.API.Common;
+using ECB.API.Model;
+
+namespace ECB.API.BLL
+{
+	// Token: 0x02000048 RID: 72
+	public class JC_ClassNotes
+	{
+		// Token: 0x060004BB RID: 1211 RVA: 0x00046244 File Offset: 0x00044444
+		public bool Exists(Guid ID)
+		{
+			SqlParameter[] array = new SqlParameter[]
+			{
+				new SqlParameter("@ID", SqlDbType.UniqueIdentifier, 16)
+			};
+			array[0].Value = ID;
+			int num2;
+			int num = DbHelperSQL.RunProcedure("UP_JC_ClassNotes_Exists", array, out num2, null);
+			return num == 1;
+		}
+
+		// Token: 0x060004BC RID: 1212 RVA: 0x000462A8 File Offset: 0x000444A8
+		public bool Add(JC_ClassNotes model)
+		{
+			SqlParameter[] array = new SqlParameter[]
+			{
+				new SqlParameter("@ID", SqlDbType.UniqueIdentifier, 16),
+				new SqlParameter("@SchoolColumnID", SqlDbType.Int, 4),
+				new SqlParameter("@SchoolColumnPath", SqlDbType.NVarChar, 100),
+				new SqlParameter("@GradeID", SqlDbType.UniqueIdentifier, 16),
+				new SqlParameter("@ClassID", SqlDbType.UniqueIdentifier, 16),
+				new SqlParameter("@TermID", SqlDbType.UniqueIdentifier, 16),
+				new SqlParameter("@NoteTitle", SqlDbType.NVarChar, 255),
+				new SqlParameter("@NoteContent", SqlDbType.NVarChar, -1),
+				new SqlParameter("@NoteDate", SqlDbType.DateTime),
+				new SqlParameter("@UserID", SqlDbType.UniqueIdentifier, 16),
+				new SqlParameter("@IsNoteTeacher", SqlDbType.Bit, 1),
+				new SqlParameter("@IsSmsNote", SqlDbType.Bit, 1),
+				new SqlParameter("@IsInnerNote", SqlDbType.Bit, 1),
+				new SqlParameter("@SchoolYear", SqlDbType.NVarChar, 10)
+			};
+			array[0].Value = model.ID;
+			array[1].Value = model.SchoolColumnID;
+			array[2].Value = model.SchoolColumnPath;
+			array[3].Value = model.GradeID;
+			array[4].Value = model.ClassID;
+			array[5].Value = model.TermID;
+			array[6].Value = model.NoteTitle;
+			array[7].Value = model.NoteContent;
+			array[8].Value = model.NoteDate;
+			array[9].Value = model.UserID;
+			array[10].Value = model.IsNoteTeacher;
+			array[11].Value = model.IsSmsNote;
+			array[12].Value = model.IsInnerNote;
+			array[13].Value = model.SchoolYear;
+			int num;
+			DbHelperSQL.RunProcedure("UP_JC_ClassNotes_ADD", array, out num, null);
+			return num > 0;
+		}
+
+		// Token: 0x060004BD RID: 1213 RVA: 0x000464DC File Offset: 0x000446DC
+		public bool Update(JC_ClassNotes model)
+		{
+			int num = 0;
+			SqlParameter[] array = new SqlParameter[]
+			{
+				new SqlParameter("@ID", SqlDbType.UniqueIdentifier, 16),
+				new SqlParameter("@SchoolColumnID", SqlDbType.Int, 4),
+				new SqlParameter("@SchoolColumnPath", SqlDbType.NVarChar, 100),
+				new SqlParameter("@GradeID", SqlDbType.UniqueIdentifier, 16),
+				new SqlParameter("@ClassID", SqlDbType.UniqueIdentifier, 16),
+				new SqlParameter("@TermID", SqlDbType.UniqueIdentifier, 16),
+				new SqlParameter("@NoteTitle", SqlDbType.NVarChar, 255),
+				new SqlParameter("@NoteContent", SqlDbType.NVarChar, -1),
+				new SqlParameter("@NoteDate", SqlDbType.DateTime),
+				new SqlParameter("@UserID", SqlDbType.UniqueIdentifier, 16),
+				new SqlParameter("@IsNoteTeacher", SqlDbType.Bit, 1),
+				new SqlParameter("@IsSmsNote", SqlDbType.Bit, 1),
+				new SqlParameter("@IsInnerNote", SqlDbType.Bit, 1),
+				new SqlParameter("@SchoolYear", SqlDbType.NVarChar, 10)
+			};
+			array[0].Value = model.ID;
+			array[1].Value = model.SchoolColumnID;
+			array[2].Value = model.SchoolColumnPath;
+			array[3].Value = model.GradeID;
+			array[4].Value = model.ClassID;
+			array[5].Value = model.TermID;
+			array[6].Value = model.NoteTitle;
+			array[7].Value = model.NoteContent;
+			array[8].Value = model.NoteDate;
+			array[9].Value = model.UserID;
+			array[10].Value = model.IsNoteTeacher;
+			array[11].Value = model.IsSmsNote;
+			array[12].Value = model.IsInnerNote;
+			array[13].Value = model.SchoolYear;
+			DbHelperSQL.RunProcedure("UP_JC_ClassNotes_Update", array, out num, null);
+			return num > 0;
+		}
+
+		// Token: 0x060004BE RID: 1214 RVA: 0x00046710 File Offset: 0x00044910
+		public bool Delete(Guid ID)
+		{
+			int num = 0;
+			SqlParameter[] array = new SqlParameter[]
+			{
+				new SqlParameter("@ID", SqlDbType.UniqueIdentifier, 16)
+			};
+			array[0].Value = ID;
+			DbHelperSQL.RunProcedure("UP_JC_ClassNotes_Delete", array, out num, null);
+			return num > 0;
+		}
+
+		// Token: 0x060004BF RID: 1215 RVA: 0x00046770 File Offset: 0x00044970
+		public bool DeleteList(string IDlist)
+		{
+			StringBuilder stringBuilder = new StringBuilder();
+			stringBuilder.Append("delete from JC_ClassNotes ");
+			stringBuilder.Append(" where ID in (" + IDlist + ")  ");
+			int num = DbHelperSQL.ExecuteSql(stringBuilder.ToString(), null);
+			return num > 0;
+		}
+
+		// Token: 0x060004C0 RID: 1216 RVA: 0x000467CC File Offset: 0x000449CC
+		public JC_ClassNotes GetModel(Guid ID)
+		{
+			SqlParameter[] array = new SqlParameter[]
+			{
+				new SqlParameter("@ID", SqlDbType.UniqueIdentifier, 16)
+			};
+			array[0].Value = ID;
+			JC_ClassNotes jc_ClassNotes = new JC_ClassNotes();
+			DataSet dataSet = DbHelperSQL.RunProcedure("UP_JC_ClassNotes_GetModel", array, "ds", null);
+			JC_ClassNotes result;
+			if (dataSet.Tables[0].Rows.Count > 0)
+			{
+				result = this.DataRowToModel(dataSet.Tables[0].Rows[0]);
+			}
+			else
+			{
+				result = null;
+			}
+			return result;
+		}
+
+		// Token: 0x060004C1 RID: 1217 RVA: 0x00046868 File Offset: 0x00044A68
+		public JC_ClassNotes DataRowToModel(DataRow row)
+		{
+			JC_ClassNotes jc_ClassNotes = new JC_ClassNotes();
+			if (row != null)
+			{
+				if (row["ID"] != null && row["ID"].ToString() != "")
+				{
+					jc_ClassNotes.ID = new Guid(row["ID"].ToString());
+				}
+				if (row["SchoolColumnID"] != null && row["SchoolColumnID"].ToString() != "")
+				{
+					jc_ClassNotes.SchoolColumnID = new int?(int.Parse(row["SchoolColumnID"].ToString()));
+				}
+				if (row["SchoolColumnPath"] != null)
+				{
+					jc_ClassNotes.SchoolColumnPath = row["SchoolColumnPath"].ToString();
+				}
+				if (row["GradeID"] != null && row["GradeID"].ToString() != "")
+				{
+					jc_ClassNotes.GradeID = new Guid(row["GradeID"].ToString());
+				}
+				if (row["ClassID"] != null && row["ClassID"].ToString() != "")
+				{
+					jc_ClassNotes.ClassID = new Guid(row["ClassID"].ToString());
+				}
+				if (row["TermID"] != null && row["TermID"].ToString() != "")
+				{
+					jc_ClassNotes.TermID = new Guid(row["TermID"].ToString());
+				}
+				if (row["NoteTitle"] != null)
+				{
+					jc_ClassNotes.NoteTitle = row["NoteTitle"].ToString();
+				}
+				if (row["NoteContent"] != null)
+				{
+					jc_ClassNotes.NoteContent = row["NoteContent"].ToString();
+				}
+				if (row["NoteDate"] != null && row["NoteDate"].ToString() != "")
+				{
+					jc_ClassNotes.NoteDate = new DateTime?(DateTime.Parse(row["NoteDate"].ToString()));
+				}
+				if (row["UserID"] != null && row["UserID"].ToString() != "")
+				{
+					jc_ClassNotes.UserID = new Guid(row["UserID"].ToString());
+				}
+				if (row["IsNoteTeacher"] != null && row["IsNoteTeacher"].ToString() != "")
+				{
+					if (row["IsNoteTeacher"].ToString() == "1" || row["IsNoteTeacher"].ToString().ToLower() == "true")
+					{
+						jc_ClassNotes.IsNoteTeacher = true;
+					}
+					else
+					{
+						jc_ClassNotes.IsNoteTeacher = false;
+					}
+				}
+				if (row["IsSmsNote"] != null && row["IsSmsNote"].ToString() != "")
+				{
+					if (row["IsSmsNote"].ToString() == "1" || row["IsSmsNote"].ToString().ToLower() == "true")
+					{
+						jc_ClassNotes.IsSmsNote = true;
+					}
+					else
+					{
+						jc_ClassNotes.IsSmsNote = false;
+					}
+				}
+				if (row["IsInnerNote"] != null && row["IsInnerNote"].ToString() != "")
+				{
+					if (row["IsInnerNote"].ToString() == "1" || row["IsInnerNote"].ToString().ToLower() == "true")
+					{
+						jc_ClassNotes.IsInnerNote = true;
+					}
+					else
+					{
+						jc_ClassNotes.IsInnerNote = false;
+					}
+				}
+				if (row["SchoolYear"] != null)
+				{
+					jc_ClassNotes.SchoolYear = row["SchoolYear"].ToString();
+				}
+			}
+			return jc_ClassNotes;
+		}
+
+		// Token: 0x060004C2 RID: 1218 RVA: 0x00046D24 File Offset: 0x00044F24
+		public DataSet GetList(string strWhere)
+		{
+			StringBuilder stringBuilder = new StringBuilder();
+			stringBuilder.Append("select ID,SchoolColumnID,SchoolColumnPath,GradeID,ClassID,TermID,NoteTitle,NoteContent,NoteDate,UserID,IsNoteTeacher,IsSmsNote,IsInnerNote,SchoolYear ");
+			stringBuilder.Append(" FROM JC_ClassNotes ");
+			if (strWhere.Trim() != "")
+			{
+				stringBuilder.Append(" where " + strWhere);
+			}
+			return DbHelperSQL.Query(stringBuilder.ToString(), null);
+		}
+
+		// Token: 0x060004C3 RID: 1219 RVA: 0x00046D8C File Offset: 0x00044F8C
+		public DataSet GetList(int Top, string strWhere, string filedOrder)
+		{
+			StringBuilder stringBuilder = new StringBuilder();
+			stringBuilder.Append("select ");
+			if (Top > 0)
+			{
+				stringBuilder.Append(" top " + Top.ToString());
+			}
+			stringBuilder.Append(" ID,SchoolColumnID,SchoolColumnPath,GradeID,ClassID,TermID,NoteTitle,NoteContent,NoteDate,UserID,IsNoteTeacher,IsSmsNote,IsInnerNote,SchoolYear ");
+			stringBuilder.Append(" FROM JC_ClassNotes ");
+			if (strWhere.Trim() != "")
+			{
+				stringBuilder.Append(" where " + strWhere);
+			}
+			stringBuilder.Append(" order by " + filedOrder);
+			return DbHelperSQL.Query(stringBuilder.ToString(), null);
+		}
+
+		// Token: 0x060004C4 RID: 1220 RVA: 0x00046E38 File Offset: 0x00045038
+		public int GetRecordCount(string strWhere)
+		{
+			StringBuilder stringBuilder = new StringBuilder();
+			stringBuilder.Append("select count(1) FROM JC_ClassNotes ");
+			if (strWhere.Trim() != "")
+			{
+				stringBuilder.Append(" where " + strWhere);
+			}
+			object single = DbHelperSQL.GetSingle(stringBuilder.ToString(), null);
+			int result;
+			if (single == null)
+			{
+				result = 0;
+			}
+			else
+			{
+				result = Convert.ToInt32(single);
+			}
+			return result;
+		}
+
+		// Token: 0x060004C5 RID: 1221 RVA: 0x00046EAC File Offset: 0x000450AC
+		public DataSet GetListByPage(string strWhere, string orderby, int startIndex, int endIndex)
+		{
+			StringBuilder stringBuilder = new StringBuilder();
+			stringBuilder.Append("SELECT * FROM ( ");
+			stringBuilder.Append(" SELECT ROW_NUMBER() OVER (");
+			if (!string.IsNullOrEmpty(orderby.Trim()))
+			{
+				stringBuilder.Append("order by T." + orderby);
+			}
+			else
+			{
+				stringBuilder.Append("order by T.ID desc");
+			}
+			stringBuilder.Append(")AS Row, T.*  from JC_ClassNotes T ");
+			if (!string.IsNullOrEmpty(strWhere.Trim()))
+			{
+				stringBuilder.Append(" WHERE " + strWhere);
+			}
+			stringBuilder.Append(" ) TT");
+			stringBuilder.AppendFormat(" WHERE TT.Row between {0} and {1}", startIndex, endIndex);
+			return DbHelperSQL.Query(stringBuilder.ToString(), null);
+		}
+
+		// Token: 0x060004C6 RID: 1222 RVA: 0x00046F70 File Offset: 0x00045170
+		public DataSet GetDetailInfo(Guid id)
+		{
+			StringBuilder stringBuilder = new StringBuilder();
+			stringBuilder.Append("select b.AreaName,c.TermName,d.GradeName,e.ClassName,a.UserID,a.NoteTitle,Convert(varchar(30),a.NoteDate,20) NoteDate,a.NoteContent from");
+			stringBuilder.Append(" JC_ClassNotes a left join BM_Areas b on a.SchoolColumnID=b.ColumnID");
+			stringBuilder.Append(" left join JC_TermInfos c on a.TermID=c.ID");
+			stringBuilder.Append(" left join JC_GradeInfos d on a.GradeID=d.ID");
+			stringBuilder.Append(" left join JC_ClassInfos e on a.ClassID=e.ID");
+			stringBuilder.Append(" where a.ID=@ID");
+			SqlParameter[] array = new SqlParameter[]
+			{
+				new SqlParameter("@ID", SqlDbType.UniqueIdentifier, 16)
+			};
+			array[0].Value = id;
+			return DbHelperSQL.Query(stringBuilder.ToString(), array, null);
+		}
+	}
+}

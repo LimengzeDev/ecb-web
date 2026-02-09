@@ -1,0 +1,68 @@
+﻿body { padding: 0px; margin: 0px; font: 12px/1.6 arial,'Microsoft YaHei'; }
+.clr { display: block; overflow: hidden; clear: both; height: 0; line-height: 0; font-size: 0; }
+.addr-select { border: 1px solid #ccc; width: 282px; font-size: 12px; padding: 4px 8px; outline: 0; position: relative; cursor: pointer; text-align: left; }
+.city-title { margin-right: 10px; color: #ccc; outline: 0; height: 19px; }
+    .city-title .title-list { line-height: 19px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; float: left; width: 100%; }
+    .city-title .area-search-container { float: left; }
+    .city-title .area-search { width: 250px; border: none; outline: none; display: none; }
+.addr-menu-button-dropdown { position: absolute; top: 10px; right: 8px; width: 10px; height: 5px; }
+.ks-overlay { position: absolute; left: -1px; top: 27px; z-index: 999; }
+.ks-overlay-hidden { display: none; }
+.city-select-tab { border-bottom: 1px solid #ccc; border-right: 1px solid #ccc; border-top: 1px solid #ccc; width: 299px; height: 35px; background: #f0f0f0; -webkit-box-sizing: initial; -moz-box-sizing: initial; box-sizing: initial; box-sizing: content-box\0; }
+    .city-select-tab a { line-height: 20px; float: left; display: inline; margin-bottom: -1px; padding: 8px 20px; width: 33px; border-left: 1px solid #ccc; border-bottom: 1px solid transparent; color: #4D4D4D; text-align: center; outline: 0; -webkit-box-sizing: initial; -moz-box-sizing: initial; box-sizing: initial; box-sizing: content-box\0; }
+        .city-select-tab a:hover { text-decoration: none; }
+    .city-select-tab .current { background: #fff; border-bottom: 1px solid #fff; }
+    .city-select-tab .childschool { width: 48px; padding: 8px 14px; }
+    .city-select-tab .last { width: 36px; }
+.city-select-content { position: relative; }
+.city-select { display: none; border: 1px #ccc solid; border-top: 0; padding: 10px 15px; width: 268px; background: #fff; font-size: 12px; max-height: 300px; overflow: hidden; overflow-y: auto; -webkit-box-sizing: initial; -moz-box-sizing: initial; box-sizing: initial; box-sizing: content-box\0; }
+    .city-select.show { display: block !important; }
+    .city-select dl { line-height: 2; clear: both; padding: 3px 0; margin: 0; white-space: normal; }
+        .city-select dl:after { clear: both; content: "1"; display: block; font-size: 0; height: 0; visibility: hidden; }
+    .city-select dt { display: inline-block; width: 25px; float: left; padding-right: 10px; font-weight: 700; text-align: right; }
+    .city-select dd { width: 233px; display: inline; float: left; margin-left: 0; }
+    .city-select a { display: inline-block; color: #333; padding: 0 10px; outline: 0; text-decoration: none; white-space: nowrap; margin-right: 2px; }
+        .city-select a.current { background-color: #f60; color: #fff; border-radius: 2px; }
+        .city-select a.disabled { background-color: #E6E6E6; color: #333; border-radius: 2px; }
+
+/*集团校*/
+.city-select-content .group-schools { position: absolute; border: 1px solid #ccc; background-color: #fff; padding: 5px; width: 212px; z-index: -1; }
+    .city-select-content .group-schools .group-schools-title { margin: -5px -5px 0 -5px; padding: 8px 0px; border-bottom: 1px solid #ccc; background: #f0f0f0; color: #4D4D4D; text-align: center; }
+    .city-select-content .group-schools dl { line-height: 2; clear: both; padding: 3px 0; margin: 0; white-space: normal; }
+    .city-select-content .group-schools a { display: inline-block; color: #333; padding: 0 10px; outline: 0; text-decoration: none; white-space: nowrap; margin-right: 2px; }
+        .city-select-content .group-schools a.current { background-color: #f60; color: #fff; border-radius: 2px; }
+
+/*年级版本默认样式*/
+/*.addr-select-grade .city-select-tab { width: 373px; }*/
+/*.addr-select-grade .city-select { width: 342px; }*/
+/*班级版本默认样式*/
+/*.addr-select-class .city-select-tab { width: 447px; }*/
+/*.addr-select-class .city-select { width: 416px; }*/
+/*tab-4样式*/
+.addr-select-term .tab-4 { width: 299px; }
+.addr-select-term .city-select-4 { width: 268px; }
+.addr-select-class .tab-4 { width: 299px; }
+.addr-select-class .city-select-4 { width: 268px; }
+.addr-select-grade .tab-4 { width: 299px; }
+.addr-select-grade .city-select-4 { width: 268px; }
+/*tab-5样式*/
+.addr-select-term .tab-5 { width: 373px; }
+.addr-select-term .city-select-5 { width: 342px; }
+.addr-select-class .tab-5 { width: 373px; }
+.addr-select-class .city-select-5 { width: 342px; }
+.addr-select-grade .tab-5 { width: 373px; }
+.addr-select-grade .city-select-5 { width: 342px; }
+/*tab-6样式*/
+.addr-select-term .tab-6 { width: 447px; }
+.addr-select-term .city-select-6 { width: 416px; }
+.addr-select-class .tab-6 { width: 447px; }
+.addr-select-class .city-select-6 { width: 416px; }
+.addr-select-grade .tab-6 { width: 447px; }
+.addr-select-grade .city-select-6 { width: 416px; }
+/*tab-7样式*/
+.addr-select-term .tab-7 { width: 521px; }
+.addr-select-term .city-select-7 { width: 490px; }
+.addr-select-class .tab-7 { width: 521px; }
+.addr-select-class .city-select-7 { width: 490px; }
+.addr-select-grade .tab-7 { width: 521px; }
+.addr-select-grade .city-select-7 { width: 490px; }

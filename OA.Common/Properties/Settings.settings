@@ -1,0 +1,9 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile CurrentProfile="(Default)" GeneratedClassNamespace="OA.Common.Properties" GeneratedClassName="Settings" xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="testConnectionString" Type="(Connection string)" Scope="Application">
+      <Value Profile="(Default)">Data Source=.;Initial Catalog=test;Integrated Security=True</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

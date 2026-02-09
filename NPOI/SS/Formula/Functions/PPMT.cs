@@ -1,0 +1,29 @@
+﻿using System;
+using NPOI.SS.Formula.Eval;
+
+namespace NPOI.SS.Formula.Functions
+{
+	// Token: 0x020000BB RID: 187
+	public class PPMT : NumericFunction
+	{
+		// Token: 0x0600041F RID: 1055 RVA: 0x000101B8 File Offset: 0x0000E3B8
+		protected override double Eval(ValueEval[] args, int srcCellRow, int srcCellCol)
+		{
+			if (args.Length < 4)
+			{
+				throw new EvaluationException(ErrorEval.VALUE_INVALID);
+			}
+			ValueEval singleValue = OperandResolver.GetSingleValue(args[0], srcCellRow, srcCellCol);
+			ValueEval singleValue2 = OperandResolver.GetSingleValue(args[1], srcCellRow, srcCellCol);
+			ValueEval singleValue3 = OperandResolver.GetSingleValue(args[2], srcCellRow, srcCellCol);
+			ValueEval singleValue4 = OperandResolver.GetSingleValue(args[3], srcCellRow, srcCellCol);
+			double r = OperandResolver.CoerceValueToDouble(singleValue);
+			int per = OperandResolver.CoerceValueToInt(singleValue2);
+			int nper = OperandResolver.CoerceValueToInt(singleValue3);
+			double pv = OperandResolver.CoerceValueToDouble(singleValue4);
+			double result = Finance.PPMT(r, per, nper, pv);
+			NumericFunction.CheckValue(result);
+			return result;
+		}
+	}
+}

@@ -1,0 +1,43 @@
+﻿using System;
+
+namespace NPOI.SS.UserModel
+{
+	// Token: 0x020000AF RID: 175
+	public enum PaperSize
+	{
+		// Token: 0x0400026D RID: 621
+		LETTER_PAPER,
+		// Token: 0x0400026E RID: 622
+		LETTER_SMALL_PAPER,
+		// Token: 0x0400026F RID: 623
+		TABLOID_PAPER,
+		// Token: 0x04000270 RID: 624
+		LEDGER_PAPER,
+		// Token: 0x04000271 RID: 625
+		LEGAL_PAPER,
+		// Token: 0x04000272 RID: 626
+		STATEMENT_PAPER,
+		// Token: 0x04000273 RID: 627
+		EXECUTIVE_PAPER,
+		// Token: 0x04000274 RID: 628
+		A3_PAPER,
+		// Token: 0x04000275 RID: 629
+		A4_PAPER,
+		// Token: 0x04000276 RID: 630
+		A4_SMALL_PAPER,
+		// Token: 0x04000277 RID: 631
+		A5_PAPER,
+		// Token: 0x04000278 RID: 632
+		B4_PAPER,
+		// Token: 0x04000279 RID: 633
+		B5_PAPER,
+		// Token: 0x0400027A RID: 634
+		FOLIO_PAPER,
+		// Token: 0x0400027B RID: 635
+		QUARTO_PAPER,
+		// Token: 0x0400027C RID: 636
+		STANDARD_PAPER_10_14,
+		// Token: 0x0400027D RID: 637
+		STANDARD_PAPER_11_17
+	}
+}

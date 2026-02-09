@@ -1,0 +1,8 @@
+﻿using System;
+
+namespace System.Net
+{
+	// Token: 0x02000175 RID: 373
+	// (Invoke) Token: 0x06000DE7 RID: 3559
+	public delegate void UploadFileCompletedEventHandler(object sender, UploadFileCompletedEventArgs e);
+}

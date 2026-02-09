@@ -1,0 +1,361 @@
+﻿using System;
+using System.Data;
+using System.Linq;
+using System.Web.UI.HtmlControls;
+using System.Web.UI.WebControls;
+using ECB.PC.BLL;
+using ECB.PC.Model;
+using Wuqi.Webdiyer;
+using XYArea.Class;
+using YunEdu.Authority;
+using YunEdu.BLL;
+using YunEdu.Common;
+
+namespace ECB.PC.Web.ECB.PC
+{
+	// Token: 0x02000074 RID: 116
+	public class ecb_Urgent_list : AdminCommonJC
+	{
+		// Token: 0x060002D7 RID: 727 RVA: 0x00035844 File Offset: 0x00033A44
+		protected void Page_Load(object sender, EventArgs e)
+		{
+			this.Area_Class.DefaultColumnPath = base.modelAreaUser.ColumnPath;
+			this.Area_Class.UserId = base.UserId;
+			this.Area_Class.RoleLevel = base.RoleLevel;
+			this.Area_Class.IsTermEnable = false;
+			bool flag = !base.IsPostBack;
+			if (flag)
+			{
+				this.Bind();
+			}
+		}
+
+		// Token: 0x060002D8 RID: 728 RVA: 0x000358B0 File Offset: 0x00033AB0
+		private void Bind()
+		{
+			string showField = "*,case a.SendType WHEN 0 THEN '全校'  when 2 THEN CASE a.Ids WHEN '0' THEN '全体班牌' ELSE '班牌：'+ STUFF(( SELECT ',' + v.ClassName FROM JC_ClassInfos v WHERE ClassTypeCode<>4 AND PATINDEX('%,' + RTRIM(v.PlaceId) + ',%',',' + replace(a.Ids,'|',',') + ',')>0 FOR XML PATH('')), 1, 1, '') END WHEN 3 THEN CASE a.Ids WHEN '0' THEN '全体功能室' ELSE '功能室：'+ STUFF(( SELECT ',' + v.RoomName FROM dbo.ecb_FunctionRoom v WHERE  PATINDEX('%,' + RTRIM(v.PlaceId) + ',%',',' + replace(a.Ids,'|',',') + ',')>0 FOR XML PATH('')), 1, 1, '') END WHEN 4 THEN CASE a.Ids WHEN '0' THEN '全体楼牌' ELSE '楼牌：'+ STUFF(( SELECT ',' + v.Name FROM dbo.ecb_loupai_info v WHERE  PATINDEX('%,' + RTRIM(v.PlaceId) + ',%',',' + replace(a.Ids,'|',',') + ',')>0 FOR XML PATH('')), 1, 1, '') END   END as Name";
+			this.AspNetPager1.RecordCount = GetRecordByPageOrder.GetCount("dbo.ecb_welcome_message", this.strWhere(), null);
+			DataTable dataSource = GetRecordByPageOrder.GetList("dbo.ecb_welcome_message a ", this.AspNetPager1.PageSize, this.AspNetPager1.CurrentPageIndex, showField, this.strWhere(), "EndTime desc,StarTime DESC", null).Tables[0];
+			this.rptMessageList.DataSource = dataSource;
+			this.rptMessageList.DataBind();
+		}
+
+		// Token: 0x060002D9 RID: 729 RVA: 0x00035934 File Offset: 0x00033B34
+		private string strWhere()
+		{
+			string text = " type=1 and ColumnId=" + base.modelAreaUser.ColumnID.ToString() + " and SendType IS NOT NULL ";
+			bool flag = !base.RoleLevel.Contains(4.ToString());
+			if (flag)
+			{
+				text += " and SendType=2 AND (1=2 ";
+				DataTable dataTable = new YunEdu.BLL.JC_ClassInfos().GetList("TeacherNo='" + base.UserName + "'", "*", "OrderId").Tables[0];
+				foreach (object obj in dataTable.Rows)
+				{
+					DataRow dataRow = (DataRow)obj;
+					text = text + " OR Ids='" + dataRow["PlaceId"].ToString() + "'";
+				}
+				text += ")";
+			}
+			bool flag2 = !string.IsNullOrEmpty(this.hidClassId.Value);
+			if (flag2)
+			{
+				text += "  AND (1=2 ";
+				DataTable dataTable2 = new ECB.PC.BLL.ecb_ClassBrands().GetList("ClassId='" + this.hidClassId.Value + "'").Tables[0];
+				foreach (object obj2 in dataTable2.Rows)
+				{
+					DataRow dataRow2 = (DataRow)obj2;
+					text = text + " OR  CHARINDEX('" + dataRow2["SeriaNo"].ToString() + "',Ids)>0 ";
+				}
+				ECB.PC.Model.JC_ClassInfos model = new ECB.PC.BLL.JC_ClassInfos().GetModel(new Guid(this.hidClassId.Value));
+				bool flag3 = model != null;
+				if (flag3)
+				{
+					text = text + " OR CHARINDEX('" + model.PlaceId.ToString() + "',Ids)>0 )";
+				}
+				text += ")";
+			}
+			bool flag4 = this.ddlSendType.SelectedValue != "-1";
+			if (flag4)
+			{
+				text = text + " AND SendType = '" + this.ddlSendType.SelectedValue + "'";
+			}
+			return text;
+		}
+
+		// Token: 0x060002DA RID: 730 RVA: 0x00035BAC File Offset: 0x00033DAC
+		protected void btnSearch_Click(object sender, EventArgs e)
+		{
+			this.Bind();
+		}
+
+		// Token: 0x060002DB RID: 731 RVA: 0x00035BAC File Offset: 0x00033DAC
+		protected void AspNetPager1_PageChanged(object sender, EventArgs e)
+		{
+			this.Bind();
+		}
+
+		// Token: 0x060002DC RID: 732 RVA: 0x00035BB8 File Offset: 0x00033DB8
+		protected void rptMessageList_ItemCommand(object source, RepeaterCommandEventArgs e)
+		{
+			Guid guid = Guid.Parse(e.CommandArgument.ToString());
+			bool flag = guid != Guid.Empty;
+			if (flag)
+			{
+				bool flag2 = e.CommandName == "Del";
+				if (flag2)
+				{
+					bool flag3 = this.bllWelcome_message.Delete(guid);
+					if (flag3)
+					{
+						MessageBox.ResponseScript(this, "showMessage('true','删除成功！',1,'')");
+						this.Bind();
+					}
+					else
+					{
+						MessageBox.ResponseScript(this, "showMessage('false','删除失败！',0,'')");
+					}
+				}
+				bool flag4 = e.CommandName == "Submit";
+				if (flag4)
+				{
+					DateTime now = DateTime.Now;
+					this.modelMessage = this.bllWelcome_message.GetModel(guid);
+					this.modelMessage.StarTime = new DateTime?(now);
+					this.modelMessage.EndTime = new DateTime?(now.AddMinutes(10.0));
+					bool flag5 = this.bllWelcome_message.Add(this.modelMessage);
+					if (flag5)
+					{
+						string seriaNO = this.GetSeriaNO(this.modelMessage.SendType.ToString(), this.modelMessage.ColumnId.ToString(), this.modelMessage.Ids);
+						MessageBox.ResponseScript(this, "showMessage('true','发布成功！',1,'" + seriaNO + "')");
+						this.Bind();
+					}
+					else
+					{
+						MessageBox.ResponseScript(this, "showMessage('false','发布失败！',0,'')");
+					}
+				}
+			}
+		}
+
+		// Token: 0x060002DD RID: 733 RVA: 0x00035D34 File Offset: 0x00033F34
+		protected void rptMessageList_ItemDataBound(object sender, RepeaterItemEventArgs e)
+		{
+			DateTime dateTime = Convert.ToDateTime(((DataRowView)e.Item.DataItem)["EndTime"].ToString());
+			DateTime dateTime2 = Convert.ToDateTime(((DataRowView)e.Item.DataItem)["StarTime"].ToString());
+			Label label = (Label)e.Item.FindControl("lblShowTime");
+			Label label2 = (Label)e.Item.FindControl("lblTime");
+			Label label3 = (Label)e.Item.FindControl("hidTime");
+			label.Text = this.checkTime(dateTime - dateTime2);
+			bool flag = dateTime > DateTime.Now && dateTime2 < DateTime.Now;
+			if (flag)
+			{
+				TimeSpan time = dateTime - DateTime.Now;
+				label3.Text = time.TotalSeconds.ToString();
+				label2.Text = this.checkTime(time);
+			}
+			bool flag2 = dateTime2 > DateTime.Now;
+			if (flag2)
+			{
+				label2.Text = "未开始";
+			}
+			bool flag3 = dateTime < DateTime.Now;
+			if (flag3)
+			{
+				label2.Text = "展示结束";
+			}
+			LinkButton linkButton = (LinkButton)e.Item.FindControl("lbDel");
+			linkButton.Attributes.Add("onclick", "return _confirm()");
+		}
+
+		// Token: 0x060002DE RID: 734 RVA: 0x00035EA8 File Offset: 0x000340A8
+		protected string GetSeriaNO(string sendType, string ColumnId, string ids)
+		{
+			int num = int.Parse(sendType);
+			string text = string.Empty;
+			string str = string.Empty;
+			string strWhere = "";
+			bool flag = sendType == "0";
+			if (flag)
+			{
+				DataTable dataTable = this.bllClassBrands.GetList("ColumnId='" + ColumnId + "' ").Tables[0];
+				foreach (object obj in dataTable.Rows)
+				{
+					DataRow dataRow = (DataRow)obj;
+					string str2 = text;
+					object obj2 = dataRow["SeriaNO"];
+					text = str2 + ((obj2 != null) ? obj2.ToString() : null) + "|";
+				}
+			}
+			else
+			{
+				bool flag2 = sendType == "1" || sendType == "2";
+				if (flag2)
+				{
+					bool flag3 = !string.IsNullOrEmpty(ids) && ids != "0";
+					if (flag3)
+					{
+						str = ids.Replace("|", "','");
+						bool flag4 = sendType == "2";
+						if (flag4)
+						{
+							strWhere = " PlaceId in ('" + str + "')";
+						}
+					}
+					else
+					{
+						bool flag5 = sendType == "1" || sendType == "2";
+						if (flag5)
+						{
+							strWhere = " PlaceId IN (SELECT PlaceId FROM dbo.JC_ClassInfos WHERE ColumnId='" + ColumnId + "') ";
+						}
+					}
+					DataTable dataTable2 = this.bllClassBrands.GetList(strWhere).Tables[0];
+					foreach (object obj3 in dataTable2.Rows)
+					{
+						DataRow dataRow2 = (DataRow)obj3;
+						string str3 = text;
+						object obj4 = dataRow2["SeriaNO"];
+						text = str3 + ((obj4 != null) ? obj4.ToString() : null) + "|";
+					}
+				}
+				else
+				{
+					bool flag6 = sendType == "3";
+					if (flag6)
+					{
+						bool flag7 = !string.IsNullOrEmpty(ids) && ids != "0";
+						if (flag7)
+						{
+							str = ids.Replace("|", "','");
+							strWhere = "PlaceId in ('" + str + "')";
+						}
+						else
+						{
+							strWhere = " PlaceId IN (SELECT  PlaceId FROM dbo.ecb_FunctionRoom WHERE ColumnId='" + ColumnId + "') ";
+						}
+						DataTable dataTable2 = this.bllClassBrands.GetList(strWhere).Tables[0];
+						foreach (object obj5 in dataTable2.Rows)
+						{
+							DataRow dataRow3 = (DataRow)obj5;
+							string str4 = text;
+							object obj6 = dataRow3["SeriaNO"];
+							text = str4 + ((obj6 != null) ? obj6.ToString() : null) + "|";
+						}
+					}
+					else
+					{
+						bool flag8 = sendType == "4";
+						if (flag8)
+						{
+							bool flag9 = !string.IsNullOrEmpty(ids) && ids != "0";
+							if (flag9)
+							{
+								str = ids.Replace("|", "','");
+								strWhere = "PlaceId in ('" + str + "')";
+							}
+							else
+							{
+								strWhere = " PlaceId IN (SELECT  PlaceId FROM dbo.ecb_loupai_info WHERE ColumnId='" + ColumnId + "') ";
+							}
+							DataTable dataTable2 = this.bllClassBrands.GetList(strWhere).Tables[0];
+							foreach (object obj7 in dataTable2.Rows)
+							{
+								DataRow dataRow4 = (DataRow)obj7;
+								string str5 = text;
+								object obj8 = dataRow4["SeriaNO"];
+								text = str5 + ((obj8 != null) ? obj8.ToString() : null) + "|";
+							}
+						}
+					}
+				}
+			}
+			return text.Substring(0, text.Length - 1);
+		}
+
+		// Token: 0x060002DF RID: 735 RVA: 0x000362D8 File Offset: 0x000344D8
+		public string checkTime(TimeSpan time)
+		{
+			string text = "";
+			int days = time.Days;
+			int hours = time.Hours;
+			int minutes = time.Minutes;
+			int seconds = time.Seconds;
+			bool flag = days > 0;
+			if (flag)
+			{
+				text = text + days.ToString() + "天";
+			}
+			bool flag2 = hours > 0;
+			if (flag2)
+			{
+				text = text + hours.ToString() + "时";
+			}
+			bool flag3 = minutes > 0;
+			if (flag3)
+			{
+				text = text + this.check(minutes) + "分";
+			}
+			bool flag4 = seconds > 0;
+			if (flag4)
+			{
+				text = text + this.check(seconds) + "秒";
+			}
+			return text;
+		}
+
+		// Token: 0x060002E0 RID: 736 RVA: 0x00036394 File Offset: 0x00034594
+		public string check(int i)
+		{
+			bool flag = i < 10 && i > 0;
+			string result;
+			if (flag)
+			{
+				result = "0" + i.ToString();
+			}
+			else
+			{
+				result = i.ToString();
+			}
+			return result;
+		}
+
+		// Token: 0x04000603 RID: 1539
+		private ECB.PC.BLL.ecb_welcome_message bllWelcome_message = new ECB.PC.BLL.ecb_welcome_message();
+
+		// Token: 0x04000604 RID: 1540
+		private ECB.PC.Model.ecb_welcome_message modelMessage = new ECB.PC.Model.ecb_welcome_message();
+
+		// Token: 0x04000605 RID: 1541
+		private ECB.PC.BLL.ecb_ClassBrands bllClassBrands = new ECB.PC.BLL.ecb_ClassBrands();
+
+		// Token: 0x04000606 RID: 1542
+		protected HtmlForm form1;
+
+		// Token: 0x04000607 RID: 1543
+		protected Panel pnlButtons;
+
+		// Token: 0x04000608 RID: 1544
+		protected Area_Class Area_Class;
+
+		// Token: 0x04000609 RID: 1545
+		protected HiddenField hidClassId;
+
+		// Token: 0x0400060A RID: 1546
+		protected DropDownList ddlSendType;
+
+		// Token: 0x0400060B RID: 1547
+		protected Button btnSearch;
+
+		// Token: 0x0400060C RID: 1548
+		protected HtmlInputButton btnAdd;
+
+		// Token: 0x0400060D RID: 1549
+		protected Repeater rptMessageList;
+
+		// Token: 0x0400060E RID: 1550
+		protected Panel pnlPage;
+
+		// Token: 0x0400060F RID: 1551
+		protected AspNetPager AspNetPager1;
+	}
+}

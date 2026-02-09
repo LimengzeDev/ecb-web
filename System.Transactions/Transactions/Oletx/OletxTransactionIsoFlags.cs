@@ -1,0 +1,34 @@
+﻿using System;
+
+namespace System.Transactions.Oletx
+{
+	// Token: 0x020000BC RID: 188
+	[Flags]
+	internal enum OletxTransactionIsoFlags
+	{
+		// Token: 0x04000281 RID: 641
+		ISOFLAG_NONE = 0,
+		// Token: 0x04000282 RID: 642
+		ISOFLAG_RETAIN_COMMIT_DC = 1,
+		// Token: 0x04000283 RID: 643
+		ISOFLAG_RETAIN_COMMIT = 2,
+		// Token: 0x04000284 RID: 644
+		ISOFLAG_RETAIN_COMMIT_NO = 3,
+		// Token: 0x04000285 RID: 645
+		ISOFLAG_RETAIN_ABORT_DC = 4,
+		// Token: 0x04000286 RID: 646
+		ISOFLAG_RETAIN_ABORT = 8,
+		// Token: 0x04000287 RID: 647
+		ISOFLAG_RETAIN_ABORT_NO = 12,
+		// Token: 0x04000288 RID: 648
+		ISOFLAG_RETAIN_DONTCARE = 5,
+		// Token: 0x04000289 RID: 649
+		ISOFLAG_RETAIN_BOTH = 10,
+		// Token: 0x0400028A RID: 650
+		ISOFLAG_RETAIN_NONE = 15,
+		// Token: 0x0400028B RID: 651
+		ISOFLAG_OPTIMISTIC = 16,
+		// Token: 0x0400028C RID: 652
+		ISOFLAG_READONLY = 32
+	}
+}

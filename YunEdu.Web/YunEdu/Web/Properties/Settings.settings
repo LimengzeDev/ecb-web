@@ -1,0 +1,18 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile CurrentProfile="(Default)" GeneratedClassNamespace="YunEdu.Web.Properties" GeneratedClassName="Settings" xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="TIMS_Web_com_jxteacher_data_ws_Calculation" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://data.jxteacher.com/webservice/ws_Calculation.asmx</Value>
+    </Setting>
+    <Setting Name="TIMS_Web_localhost_ws_Calculation" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://localhost:6649/webservice/ws_Calculation.asmx</Value>
+    </Setting>
+    <Setting Name="TIMS_Web_com_jxteacher_www_Cms_Site_Users" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://www.jxteacher.com/Webservice/Cms_Site_Users.asmx</Value>
+    </Setting>
+    <Setting Name="YunEdu_Web_cn_entinfo_sdk_WebService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://sdk.entinfo.cn:8060/webservice.asmx</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>
